@@ -1,6 +1,6 @@
 export const LABEL_PRESETS = [
   { name: 'Custom', width: null, height: null },
-  { name: 'Avery 5160 (2.625 × 1 in)', width: 2.625, height: 1 },
+  { name: 'Avery 5960 / 5160 (2.625 × 1 in)', width: 2.625, height: 1 },
   { name: 'Avery 5163 / 5963 (4 × 2 in)', width: 4, height: 2 },
   { name: 'Avery 5167 (1.75 × 0.5 in)', width: 1.75, height: 0.5 },
   { name: 'Avery 5164 (4 × 3.33 in)', width: 4, height: 3.33 },
