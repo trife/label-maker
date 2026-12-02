@@ -5,6 +5,7 @@ import { generatePDF } from '../../utils/pdfGenerator.js'
 export default function ExportStep({ labelSize, fields, csvData, onBack }) {
   const [generating, setGenerating] = useState(false)
   const [error, setError] = useState('')
+  const [labelsPerRow, setLabelsPerRow] = useState(3)
 
   const previewRows = csvData.rows.slice(0, 3)
 
@@ -12,7 +13,7 @@ export default function ExportStep({ labelSize, fields, csvData, onBack }) {
     setGenerating(true)
     setError('')
     try {
-      await generatePDF(labelSize, fields, csvData.rows)
+      await generatePDF(labelSize, fields, csvData.rows, labelsPerRow)
     } catch (e) {
       setError(e.message || 'PDF generation failed.')
     } finally {
@@ -24,9 +25,22 @@ export default function ExportStep({ labelSize, fields, csvData, onBack }) {
     <div className="step-panel">
       <h2>Export PDF</h2>
       <p className="step-desc">
-        {csvData.rows.length} label{csvData.rows.length !== 1 ? 's' : ''} will be generated — one per page.
-        Preview shows first {Math.min(previewRows.length, 3)}.
+        {csvData.rows.length} labels will be arranged on Avery 5960 sheets (US Letter, up to 10 rows per sheet).
+        Preview shows the first {Math.min(previewRows.length, 3)} label designs.
       </p>
+
+      <section className="options-section">
+        <h3 className="options-section-title">Avery 5960 Sheet Layout</h3>
+        <div className="form-row">
+          <label htmlFor="labels-per-row">Labels per row</label>
+          <select id="labels-per-row" value={labelsPerRow} onChange={(e) => setLabelsPerRow(Number(e.target.value))}>
+            <option value={1}>1 label per row</option>
+            <option value={2}>2 labels per row</option>
+            <option value={3}>3 labels per row (standard)</option>
+          </select>
+        </div>
+        <p className="step-desc">Labels fill from left to right, then top to bottom. Unused columns remain blank. For accurate alignment, print at 100% / Actual Size.</p>
+      </section>
 
       <div className="export-previews">
         {previewRows.map((row, i) => (

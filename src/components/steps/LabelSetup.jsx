@@ -82,7 +82,7 @@ export default function LabelSetup({ labelSize, setLabelSize, onLoadTemplate, on
   return (
     <div className="step-panel">
       <h2>Label Options</h2>
-      <p className="step-desc">Choose a preset or enter custom dimensions for a single label. You can also load a saved template.</p>
+      <p className="step-desc">Choose a label preset or enter custom dimensions. Avery 5960 is the standard 30-label-per-sheet format. You can also load a saved template.</p>
 
       <section className="options-section">
         <h3 className="options-section-title">Template</h3>
